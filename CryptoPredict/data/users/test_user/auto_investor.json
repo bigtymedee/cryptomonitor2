@@ -1,0 +1,10 @@
+{
+  "established_coin_amount": 1000,
+  "shitcoin_amount": 500,
+  "max_positions": 20,
+  "investment_cooldown_hours": 0.083,
+  "shitcoin_allocation": 0.3,
+  "min_score_threshold": 6.0,
+  "shitcoin_min_score": 7.0,
+  "last_investment_check": null
+}

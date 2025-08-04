@@ -1,0 +1,564 @@
+/* Modern CSS for Crypto Market Monitor */
+
+/* Modern color palette and variables */
+:root {
+    --primary-color: #0f172a;
+    --secondary-color: #6366f1;
+    --accent-color: #06d6a0;
+    --accent-secondary: #f72585;
+    --danger-color: #ef4444;
+    --warning-color: #fbbf24;
+    --success-color: #10b981;
+    --background-gradient: linear-gradient(145deg, #0f0f23 0%, #1a1a2e 25%, #16213e  50%, #0f3460 100%);
+    --card-gradient: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+    --glass-effect: backdrop-filter: blur(20px);
+    --card-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    --card-hover-shadow: 0 30px 60px rgba(0,0,0,0.15);
+    --border-radius: 16px;
+    --border-radius-lg: 24px;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+}
+
+/* Main app styling with modern dark theme */
+.main {
+    background: var(--background-gradient);
+    min-height: 100vh;
+    color: var(--text-primary);
+}
+
+/* Import modern fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Header styling with glass morphism */
+.main-header {
+    background: var(--card-gradient);
+    var(--glass-effect);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--card-shadow);
+    margin-bottom: 2rem;
+    padding: 2rem;
+}
+
+/* Card components with glass morphism */
+.metric-card {
+    background: var(--card-gradient);
+    var(--glass-effect);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--border-radius);
+    box-shadow: var(--card-shadow);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.metric-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    transition: left 0.5s;
+}
+
+.metric-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--card-hover-shadow);
+    border-color: rgba(99, 102, 241, 0.3);
+}
+
+.metric-card:hover::before {
+    left: 100%;
+}
+
+/* Modern button styling with gradients */
+.stButton > button {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, var(--accent-color) 100%);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    padding: 0.875rem 2rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.025em;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--card-shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+.stButton > button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.stButton > button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 20px 40px rgba(99, 102, 241, 0.4);
+    background: linear-gradient(135deg, #7c3aed 0%, #06d6a0 100%);
+}
+
+.stButton > button:hover::before {
+    left: 100%;
+}
+
+/* Primary button variant */
+.stButton > button[kind="primary"] {
+    background: linear-gradient(135deg, var(--accent-secondary) 0%, var(--secondary-color) 100%);
+    box-shadow: 0 10px 30px rgba(247, 37, 133, 0.3);
+}
+
+.stButton > button[kind="primary"]:hover {
+    box-shadow: 0 20px 40px rgba(247, 37, 133, 0.4);
+}
+
+/* Modern sidebar styling */
+.css-1d391kg {
+    background: linear-gradient(180deg, var(--primary-color) 0%, #1e293b 50%, #334155 100%);
+    border-right: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Sidebar navigation items */
+.css-1d391kg .stRadio > label {
+    background: rgba(255,255,255,0.05);
+    border-radius: var(--border-radius);
+    padding: 0.75rem 1rem;
+    margin: 0.5rem 0;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.css-1d391kg .stRadio > label:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(99, 102, 241, 0.3);
+    transform: translateX(5px);
+}
+
+/* Modern tab styling with glass effect */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 0.5rem;
+    background: var(--card-gradient);
+    var(--glass-effect);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--border-radius-lg);
+    padding: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+.stTabs [data-baseweb="tab"] {
+    background: transparent;
+    border-radius: var(--border-radius);
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.75rem 1.5rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.stTabs [data-baseweb="tab"]:hover {
+    background: rgba(255,255,255,0.1);
+    color: var(--text-primary);
+    transform: translateY(-2px);
+}
+
+.stTabs [aria-selected="true"] {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, var(--accent-color) 100%);
+    color: white;
+    border-color: rgba(255,255,255,0.2);
+    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
+}
+
+.stTabs [aria-selected="true"]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* Modern input styling with glass effect */
+.stTextInput > div > div > input,
+.stNumberInput > div > div > input,
+.stSelectbox > div > div {
+    background: var(--card-gradient);
+    var(--glass-effect);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--border-radius);
+    color: var(--text-primary);
+    padding: 0.875rem 1rem;
+    font-size: 0.95rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stTextInput > div > div > input:focus,
+.stNumberInput > div > div > input:focus,
+.stSelectbox > div > div:focus-within {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+    transform: translateY(-2px);
+}
+
+.stTextInput > div > div > input::placeholder,
+.stNumberInput > div > div > input::placeholder {
+    color: var(--text-muted);
+}
+
+/* Modern selectbox and dropdown styling */
+.stSelectbox > div > div > div {
+    background: var(--card-gradient);
+    var(--glass-effect);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--border-radius);
+    color: var(--text-primary);
+}
+
+/* Dropdown options */
+.stSelectbox ul {
+    background: var(--card-gradient);
+    var(--glass-effect);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--border-radius);
+    box-shadow: var(--card-shadow);
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.stSelectbox ul li {
+    background: transparent;
+    color: var(--text-secondary);
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.stSelectbox ul li:hover {
+    background: rgba(99, 102, 241, 0.1);
+    color: var(--text-primary);
+    transform: translateX(5px);
+}
+
+.stSelectbox ul li:last-child {
+    border-bottom: none;
+}
+
+/* Multi-select styling */
+.stMultiSelect > div > div {
+    background: var(--card-gradient);
+    var(--glass-effect);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--border-radius);
+    color: var(--text-primary);
+}
+
+.stMultiSelect .stSelectbox-option {
+    background: rgba(99, 102, 241, 0.1);
+    color: var(--text-primary);
+    border-radius: 8px;
+    margin: 2px;
+    padding: 4px 8px;
+}
+
+/* Modern alert styling with glass effect */
+.stAlert {
+    background: var(--card-gradient);
+    var(--glass-effect);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--border-radius);
+    color: var(--text-primary);
+    padding: 1.25rem 1.5rem;
+    margin: 1rem 0;
+    box-shadow: var(--card-shadow);
+}
+
+.stSuccess {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(6, 214, 160, 0.1) 100%);
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+}
+
+.stError {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(247, 37, 133, 0.1) 100%);
+    border-color: var(--danger-color);
+    color: var(--danger-color);
+}
+
+.stWarning {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.1) 0%, rgba(245, 158, 11, 0.1) 100%);
+    border-color: var(--warning-color);
+    color: var(--warning-color);
+}
+
+.stInfo {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+    border-color: var(--secondary-color);
+    color: var(--secondary-color);
+}
+
+/* Modern chart containers with glass effect */
+.plotly-graph-div {
+    background: var(--card-gradient);
+    var(--glass-effect);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--border-radius);
+    box-shadow: var(--card-shadow);
+    margin: 1rem 0;
+    transition: all 0.3s ease;
+}
+
+.plotly-graph-div:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--card-hover-shadow);
+}
+
+/* DataFrame styling */
+.stDataFrame {
+    background: var(--card-gradient);
+    var(--glass-effect);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+
+.stDataFrame table {
+    background: transparent;
+    color: var(--text-primary);
+}
+
+.stDataFrame th {
+    background: rgba(255,255,255,0.1);
+    color: var(--text-primary);
+    font-weight: 600;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.stDataFrame td {
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    color: var(--text-secondary);
+}
+
+/* Custom animations and effects */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(99, 102, 241, 0.6);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fade-in-left {
+    animation: fadeInLeft 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pulse-on-hover:hover {
+    animation: pulse 2s infinite;
+}
+
+.glow-effect {
+    animation: glow 3s ease-in-out infinite;
+}
+
+/* Loading spinner */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-spinner {
+    border: 3px solid rgba(255,255,255,0.1);
+    border-top: 3px solid var(--secondary-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+/* Advanced responsive design */
+@media (max-width: 768px) {
+    :root {
+        --border-radius: 12px;
+        --border-radius-lg: 16px;
+    }
+    
+    .main-header {
+        margin: 1rem;
+        padding: 1.5rem;
+    }
+    
+    .metric-card {
+        margin-bottom: 1rem;
+    }
+    
+    .stTabs [data-baseweb="tab"] {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-header {
+        padding: 1rem;
+    }
+    
+    .stButton > button {
+        padding: 0.75rem 1.5rem;
+        font-size: 0.875rem;
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    :root {
+        --card-gradient: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.1) 100%);
+        --text-primary: #ffffff;
+        --text-secondary: #e2e8f0;
+        --text-muted: #cbd5e1;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Modern metric styling */
+.metric-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.metric-item {
+    background: var(--card-gradient);
+    var(--glass-effect);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.metric-item:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: var(--card-hover-shadow);
+    border-color: rgba(99, 102, 241, 0.3);
+}
+
+.metric-item::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.metric-item:hover::before {
+    opacity: 1;
+}
+
+.metric-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.metric-label {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* Modern progress bar */
+.stProgress > div > div {
+    background: var(--card-gradient);
+    border-radius: 20px;
+    overflow: hidden;
+    height: 8px;
+}
+
+.stProgress > div > div > div {
+    background: linear-gradient(90deg, var(--secondary-color) 0%, var(--accent-color) 100%);
+    border-radius: 20px;
+    transition: all 0.5s ease;
+}
+
+/* Dark mode enhancement */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background-gradient: linear-gradient(145deg, #000000 0%, #0f0f23 25%, #1a1a2e 50%, #16213e 100%);
+    }
+}
