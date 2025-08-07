@@ -1,4 +1,5 @@
 # Building Crypto Monitor Mobile APK
+Please don't skip this part
 
 This guide explains how to build an APK file from the Crypto Monitor application for Android devices.
 
